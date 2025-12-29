@@ -1,0 +1,100 @@
+invoicepro_mvp_v1/
+│
+├── 📂 app/
+│   ├── 📂 Core/
+│   │   ├── Application.php
+│   │   ├── Database.php
+│   │   ├── Router.php
+│   │   ├── Session.php
+│   │   ├── Security.php
+│   │   └── Validator.php
+│   │
+│   ├── 📂 Controllers/
+│   │   ├── AuthController.php
+│   │   ├── DashboardController.php
+│   │   ├── InvoiceController.php
+│   │   ├── ClientController.php
+│   │   └── ProductController.php
+│   │
+│   ├── 📂 Models/
+│   │   ├── User.php
+│   │   ├── Client.php
+│   │   ├── Invoice.php
+│   │   ├── InvoiceItem.php
+│   │   └── Product.php
+│   │
+│   ├── 📂 Views/
+│   │   ├── 📂 layouts/
+│   │   │   ├── header.php
+│   │   │   ├── footer.php
+│   │   │   └── main.php
+│   │   │
+│   │   ├── 📂 auth/
+│   │   │   ├── login.php
+│   │   │   ├── register.php
+│   │   │   └── forgot-password.php
+│   │   │
+│   │   ├── 📂 dashboard/
+│   │   │   └── index.php
+│   │   │
+│   │   ├── 📂 invoices/
+│   │   │   ├── create.php
+│   │   │   ├── edit.php
+│   │   │   ├── list.php
+│   │   │   └── view.php
+│   │   │
+│   │   ├── 📂 clients/
+│   │   │   ├── index.php
+│   │   │   ├── create.php
+│   │   │   └── edit.php
+│   │   │
+│   │   ├── 📂 products/
+│   │   │   ├── index.php
+│   │   │   └── create.php
+│   │   │
+│   │   └── 📂 shared/
+│   │       ├── flash-messages.php
+│   │       └── sidebar.php
+│   │
+│   ├── 📂 Helpers/
+│   │   ├── InvoiceHelper.php
+│   │   ├── CurrencyHelper.php
+│   │   └── PDFHelper.php
+│   │
+│   └── 📂 Config/
+│       ├── database.php
+│       ├── app.php
+│       └── constants.php
+│
+├── 📂 public/
+│   ├── index.php
+│   ├── .htaccess
+│   │
+│   ├── 📂 assets/
+│   │   ├── 📂 css/
+│   │   │   ├── bootstrap.min.css
+│   │   │   ├── font-awesome.min.css
+│   │   │   └── style.css
+│   │   │
+│   │   ├── 📂 js/
+│   │   │   ├── jquery.min.js
+│   │   │   ├── bootstrap.min.js
+│   │   │   └── app.js
+│   │   │
+│   │   └── 📂 images/
+│   │       ├── logo.png
+│   │       └── favicon.ico
+│   │
+│   └── 📂 uploads/
+│       └── .htaccess
+│
+├── 📂 database/
+│   ├── invoicepro_mvp.sql
+│   └── sample_data.sql
+│
+├── .env.example
+├── .env
+├── .gitignore
+├── composer.json
+├── README.md
+└── install.php

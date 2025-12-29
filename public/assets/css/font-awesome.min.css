@@ -1,0 +1,275 @@
+/* Font Awesome 6.4.0 - InvoicePro Custom Build */
+/* Seulement les icônes utilisées dans l'application */
+
+@font-face {
+  font-family: 'Font Awesome 6 Free';
+  font-style: normal;
+  font-weight: 400;
+  font-display: block;
+  src: url("../webfonts/fa-regular-400.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: 'Font Awesome 6 Free';
+  font-style: normal;
+  font-weight: 900;
+  font-display: block;
+  src: url("../webfonts/fa-solid-900.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: 'Font Awesome 6 Brands';
+  font-style: normal;
+  font-weight: 400;
+  font-display: block;
+  src: url("../webfonts/fa-brands-400.woff2") format("wobf2");
+}
+
+.fa {
+  font-family: var(--fa-style-family, "Font Awesome 6 Free");
+  font-weight: var(--fa-style, 900);
+}
+.fa, .fas, .far, .fal, .fad, .fab {
+  -moz-osx-font-smoothing: grayscale;
+  -webkit-font-smoothing: antialiased;
+  display: var(--fa-display, inline-block);
+  font-style: normal;
+  font-variant: normal;
+  line-height: 1;
+  text-rendering: auto;
+}
+
+/* Taille des icônes */
+.fa-xs { font-size: .75em; }
+.fa-sm { font-size: .875em; }
+.fa-lg { font-size: 1.25em; line-height: .05em; vertical-align: -.075em; }
+.fa-xl { font-size: 1.5em; line-height: .041666667em; vertical-align: -.125em; }
+.fa-2x { font-size: 2em; }
+.fa-3x { font-size: 3em; }
+.fa-4x { font-size: 4em; }
+.fa-5x { font-size: 5em; }
+.fa-6x { font-size: 6em; }
+.fa-7x { font-size: 7em; }
+.fa-8x { font-size: 8em; }
+.fa-9x { font-size: 9em; }
+.fa-10x { font-size: 10em; }
+
+/* Icônes principales utilisées dans InvoicePro */
+.fa-home::before { content: "\f015"; }
+.fa-user::before { content: "\f007"; }
+.fa-users::before { content: "\f0c0"; }
+.fa-cog::before { content: "\f013"; }
+.fa-sign-out-alt::before { content: "\f2f5"; }
+.fa-bars::before { content: "\f0c9"; }
+.fa-times::before { content: "\f00d"; }
+.fa-plus::before { content: "\2b"; }
+.fa-edit::before { content: "\f044"; }
+.fa-trash::before { content: "\f1f8"; }
+.fa-search::before { content: "\f002"; }
+.fa-filter::before { content: "\f0b0"; }
+.fa-download::before { content: "\f019"; }
+.fa-upload::before { content: "\f093"; }
+.fa-print::before { content: "\f02f"; }
+.fa-envelope::before { content: "\f0e0"; }
+.fa-paper-plane::before { content: "\f1d8"; }
+.fa-eye::before { content: "\f06e"; }
+.fa-eye-slash::before { content: "\f070"; }
+.fa-calendar::before { content: "\f073"; }
+.fa-clock::before { content: "\f017"; }
+.fa-money-bill::before { content: "\f0d6"; }
+.fa-credit-card::before { content: "\f09d"; }
+.fa-chart-bar::before { content: "\f080"; }
+.fa-chart-line::before { content: "\f201"; }
+.fa-chart-pie::before { content: "\f200"; }
+.fa-file-invoice::before { content: "\f570"; }
+.fa-file-invoice-dollar::before { content: "\f571"; }
+.fa-file-pdf::before { content: "\f1c1"; }
+.fa-file-excel::before { content: "\f1c3"; }
+.fa-file-word::before { content: "\f1c2"; }
+.fa-building::before { content: "\f1ad"; }
+.fa-map-marker::before { content: "\f041"; }
+.fa-phone::before { content: "\f095"; }
+.fa-globe::before { content: "\f0ac"; }
+.fa-question-circle::before { content: "\f059"; }
+.fa-info-circle::before { content: "\f05a"; }
+.fa-exclamation-circle::before { content: "\f06a"; }
+.fa-exclamation-triangle::before { content: "\f071"; }
+.fa-check-circle::before { content: "\f058"; }
+.fa-times-circle::before { content: "\f057"; }
+.fa-arrow-left::before { content: "\f060"; }
+.fa-arrow-right::before { content: "\f061"; }
+.fa-arrow-up::before { content: "\f062"; }
+.fa-arrow-down::before { content: "\f063"; }
+.fa-chevron-left::before { content: "\f053"; }
+.fa-chevron-right::before { content: "\f054"; }
+.fa-chevron-up::before { content: "\f077"; }
+.fa-chevron-down::before { content: "\f078"; }
+.fa-sync::before { content: "\f021"; }
+.fa-spinner::before { content: "\f110"; }
+.fa-bell::before { content: "\f0f3"; }
+.fa-box::before { content: "\f466"; }
+.fa-boxes::before { content: "\f468"; }
+.fa-tag::before { content: "\f02b"; }
+.fa-percentage::before { content: "\f541"; }
+.fa-calculator::before { content: "\f1ec"; }
+.fa-sort::before { content: "\f0dc"; }
+.fa-sort-up::before { content: "\f0de"; }
+.fa-sort-down::before { content: "\f0dd"; }
+.fa-columns::before { content: "\f0db"; }
+.fa-list::before { content: "\f03a"; }
+.fa-th::before { content: "\f00a"; }
+.fa-expand::before { content: "\f065"; }
+.fa-compress::before { content: "\f066"; }
+.fa-plus-circle::before { content: "\f055"; }
+.fa-minus-circle::before { content: "\f056"; }
+.fa-times-circle::before { content: "\f057"; }
+.fa-check-circle::before { content: "\f058"; }
+.fa-question-circle::before { content: "\f059"; }
+.fa-external-link-alt::before { content: "\f35d"; }
+.fa-copy::before { content: "\f0c5"; }
+.fa-save::before { content: "\f0c7"; }
+.fa-undo::before { content: "\f0e2"; }
+.fa-redo::before { content: "\f01e"; }
+.fa-share::before { content: "\f064"; }
+.fa-qrcode::before { content: "\f029"; }
+.fa-barcode::before { content: "\f02a"; }
+.fa-lock::before { content: "\f023"; }
+.fa-unlock::before { content: "\f09c"; }
+.fa-key::before { content: "\f084"; }
+.fa-shield-alt::before { content: "\f3ed"; }
+.fa-database::before { content: "\f1c0"; }
+.fa-server::before { content: "\f233"; }
+.fa-cloud::before { content: "\f0c2"; }
+.fa-cloud-upload-alt::before { content: "\f382"; }
+.fa-cloud-download-alt::before { content: "\f381"; }
+.fa-wifi::before { content: "\f1eb"; }
+.fa-signal::before { content: "\f012"; }
+.fa-battery-full::before { content: "\f240"; }
+.fa-mobile-alt::before { content: "\f3cd"; }
+.fa-tablet-alt::before { content: "\f3fa"; }
+.fa-desktop::before { content: "\f108"; }
+.fa-laptop::before { content: "\f109"; }
+.fa-mouse::before { content: "\f8cc"; }
+.fa-keyboard::before { content: "\f11c"; }
+.fa-headset::before { content: "\f590"; }
+.fa-moon::before { content: "\f186"; }
+.fa-sun::before { content: "\f185"; }
+.fa-adjust::before { content: "\f042"; }
+.fa-language::before { content: "\f1ab"; }
+.fa-font::before { content: "\f031"; }
+.fa-bold::before { content: "\f032"; }
+.fa-italic::before { content: "\f033"; }
+.fa-underline::before { content: "\f0cd"; }
+.fa-strikethrough::before { content: "\f0cc"; }
+.fa-align-left::before { content: "\f036"; }
+.fa-align-center::before { content: "\f037"; }
+.fa-align-right::before { content: "\f038"; }
+.fa-align-justify::before { content: "\f039"; }
+.fa-list-ol::before { content: "\f0cb"; }
+.fa-list-ul::before { content: "\f0ca"; }
+.fa-indent::before { content: "\f03c"; }
+.fa-outdent::before { content: "\f03b"; }
+.fa-link::before { content: "\f0c1"; }
+.fa-unlink::before { content: "\f127"; }
+.fa-image::before { content: "\f03e"; }
+.fa-photo-video::before { content: "\f87c"; }
+.fa-film::before { content: "\f008"; }
+.fa-music::before { content: "\f001"; }
+.fa-volume-up::before { content: "\f028"; }
+.fa-volume-mute::before { content: "\f6a9"; }
+.fa-play::before { content: "\f04b"; }
+.fa-pause::before { content: "\f04c"; }
+.fa-stop::before { content: "\f04d"; }
+.fa-forward::before { content: "\f04e"; }
+.fa-backward::before { content: "\f04a"; }
+.fa-step-forward::before { content: "\f051"; }
+.fa-step-backward::before { content: "\f048"; }
+.fa-fast-forward::before { content: "\f050"; }
+.fa-fast-backward::before { content: "\f049"; }
+.fa-eject::before { content: "\f052"; }
+.fa-heart::before { content: "\f004"; }
+.fa-star::before { content: "\f005"; }
+.fa-star-half::before { content: "\f089"; }
+.fa-thumbs-up::before { content: "\f164"; }
+.fa-thumbs-down::before { content: "\f165"; }
+.fa-comment::before { content: "\f075"; }
+.fa-comments::before { content: "\f086"; }
+.fa-paperclip::before { content: "\f0c6"; }
+.fa-clipboard::before { content: "\f328"; }
+.fa-clipboard-check::before { content: "\f46c"; }
+.fa-clipboard-list::before { content: "\f46d"; }
+.fa-sticky-note::before { content: "\f249"; }
+.fa-book::before { content: "\f02d"; }
+.fa-bookmark::before { content: "\f02e"; }
+.fa-flag::before { content: "\f024"; }
+.fa-map::before { content: "\f279"; }
+.fa-location-arrow::before { content: "\f124"; }
+.fa-compass::before { content: "\f14e"; }
+.fa-directions::before { content: "\f5eb"; }
+.fa-street-view::before { content: "\f21d"; }
+.fa-history::before { content: "\f1da"; }
+.fa-hourglass::before { content: "\f254"; }
+.fa-stopwatch::before { content: "\f2f2"; }
+.fa-tachometer-alt::before { content: "\f3fd"; }
+.fa-cube::before { content: "\f1b2"; }
+.fa-cubes::before { content: "\f1b3"; }
+.fa-puzzle-piece::before { content: "\f12e"; }
+.fa-gamepad::before { content: "\f11b"; }
+.fa-dice::before { content: "\f522"; }
+.fa-chess::before { content: "\f439"; }
+.fa-football-ball::before { content: "\f44e"; }
+.fa-basketball-ball::before { content: "\f434"; }
+.fa-baseball-ball::before { content: "\f433"; }
+.fa-futbol::before { content: "\f1e3"; }
+.fa-golf-ball::before { content: "\f450"; }
+.fa-hockey-puck::before { content: "\f453"; }
+.fa-bowling-ball::before { content: "\f436"; }
+.fa-table-tennis::before { content: "\f45d"; }
+.fa-volleyball-ball::before { content: "\f45f"; }
+
+/* Brands */
+.fa-whatsapp::before { content: "\f232"; font-family: 'Font Awesome 6 Brands'; }
+.fa-facebook::before { content: "\f09a"; font-family: 'Font Awesome 6 Brands'; }
+.fa-twitter::before { content: "\f099"; font-family: 'Font Awesome 6 Brands'; }
+.fa-linkedin::before { content: "\f08c"; font-family: 'Font Awesome 6 Brands'; }
+.fa-instagram::before { content: "\f16d"; font-family: 'Font Awesome 6 Brands'; }
+.fa-youtube::before { content: "\f167"; font-family: 'Font Awesome 6 Brands'; }
+.fa-github::before { content: "\f09b"; font-family: 'Font Awesome 6 Brands'; }
+.fa-google::before { content: "\f1a0"; font-family: 'Font Awesome 6 Brands'; }
+.fa-paypal::before { content: "\f1ed"; font-family: 'Font Awesome 6 Brands'; }
+.fa-stripe::before { content: "\f1f5"; font-family: 'Font Awesome 6 Brands'; }
+
+/* Animation pour le spinner */
+.fa-spin {
+  animation: fa-spin 2s infinite linear;
+}
+@keyframes fa-spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+/* Pour les icônes empilées */
+.fa-stack {
+  display: inline-block;
+  height: 2em;
+  line-height: 2em;
+  position: relative;
+  vertical-align: middle;
+  width: 2.5em;
+}
+.fa-stack-1x, .fa-stack-2x {
+  left: 0;
+  position: absolute;
+  text-align: center;
+  width: 100%;
+}
+.fa-stack-1x { line-height: inherit; }
+.fa-stack-2x { font-size: 2em; }
+
+/* Rotation et flip */
+.fa-rotate-90 { transform: rotate(90deg); }
+.fa-rotate-180 { transform: rotate(180deg); }
+.fa-rotate-270 { transform: rotate(270deg); }
+.fa-flip-horizontal { transform: scale(-1, 1); }
+.fa-flip-vertical { transform: scale(1, -1); }
+.fa-flip-both { transform: scale(-1, -1); }

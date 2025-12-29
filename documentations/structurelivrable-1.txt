@@ -1,0 +1,15 @@
+invoicepro-mvp/
+├── app/                    # Code source de l'application
+│   ├── Controllers/       # Contrôleurs MVC
+│   ├── Models/           # Modèles de données
+│   ├── Views/            # Templates de vues
+│   ├── Helpers/          # Fonctions utilitaires
+│   ├── Config/           # Configuration
+│   └── Core/             # Noyau de l'application
+├── public/               # Fichiers accessibles publiquement
+│   ├── assets/          # CSS, JS, images
+│   └── uploads/         # Fichiers téléchargés
+├── database/            # Scripts SQL et migrations
+├── storage/             # Fichiers de session, logs, cache
+├── tests/              # Tests unitaires
+└── vendor/             # Dépendances Composer

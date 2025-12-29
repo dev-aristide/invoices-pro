@@ -1,0 +1,166 @@
+# InvoicePro - Configuration Apache .htaccess
+# Version: 1.0.0
+
+# Activation du moteur de réécriture
+RewriteEngine On
+
+# Base directory (ajuster selon votre installation)
+RewriteBase /
+
+# Protection contre les injections SQL dans les URL
+RewriteCond %{QUERY_STRING} (;|<|>|'|"|\)|%0A|%0D|%22|%27|%3C|%3E|%00) [NC,OR]
+RewriteCond %{QUERY_STRING} ((php|my)?sql?_?fetch[^\(]*\([^\)]*\)) [NC,OR]
+RewriteCond %{QUERY_STRING} (cmd|command|eval|execute|passthru|unset) [NC]
+
+# Rediriger vers la page d'erreur 403
+RewriteRule ^(.*)$ - [F,L]
+
+# Interdire l'accès aux fichiers et répertoires sensibles
+RedirectMatch 403 ^/app/?$
+RedirectMatch 403 ^/vendor/?$
+RedirectMatch 403 ^/database/?$
+RedirectMatch 403 ^/config/?$
+RedirectMatch 403 ^/\.git/?$
+RedirectMatch 403 ^/composer\.(json|lock)$
+RedirectMatch 403 ^/\.env
+
+# Interdire l'accès aux fichiers de backup et de log
+<FilesMatch "\.(bak|backup|sql|log|txt)$">
+    Order Allow,Deny
+    Deny from all
+</FilesMatch>
+
+# Interdire l'accès aux fichiers PHP dans les répertoires uploads
+<FilesMatch "\.(php|php5|php7|phtml)$">
+    <IfModule !mod_authz_core.c>
+        Order Allow,Deny
+        Deny from all
+    </IfModule>
+    <IfModule mod_authz_core.c>
+        Require all denied
+    </IfModule>
+</FilesMatch>
+
+# Protection contre les attaques XSS
+<IfModule mod_headers.c>
+    # Headers de sécurité
+    Header set X-Content-Type-Options "nosniff"
+    Header set X-Frame-Options "SAMEORIGIN"
+    Header set X-XSS-Protection "1; mode=block"
+    
+    # Headers CSP (Content Security Policy)
+    Header set Content-Security-Policy "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://cdn.jsdelivr.net https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://cdnjs.cloudflare.com; img-src 'self' data: https:; font-src 'self' https://cdnjs.cloudflare.com;"
+    
+    # Headers HSTS (HTTPS Strict Transport Security)
+    Header set Strict-Transport-Security "max-age=31536000; includeSubDomains; preload"
+    
+    # Headers de referrer
+    Header set Referrer-Policy "strict-origin-when-cross-origin"
+    
+    # Headers de permissions
+    Header set Permissions-Policy "geolocation=(), microphone=(), camera=()"
+</IfModule>
+
+# Compression GZIP
+<IfModule mod_deflate.c>
+    AddOutputFilterByType DEFLATE text/html text/plain text/xml text/css text/javascript application/javascript application/json
+    AddOutputFilterByType DEFLATE application/xml application/xhtml+xml application/rss+xml
+    AddOutputFilterByType DEFLATE application/x-font-ttf application/x-font-opentype
+    AddOutputFilterByType DEFLATE image/svg+xml
+    
+    # Exceptions pour les navigateurs qui ne supportent pas la compression
+    BrowserMatch ^Mozilla/4 gzip-only-text/html
+    BrowserMatch ^Mozilla/4\.0[678] no-gzip
+    BrowserMatch \bMSIE !no-gzip !gzip-only-text/html
+</IfModule>
+
+# Mise en cache des ressources statiques
+<IfModule mod_expires.c>
+    ExpiresActive On
+    
+    # Images
+    ExpiresByType image/jpg "access plus 1 month"
+    ExpiresByType image/jpeg "access plus 1 month"
+    ExpiresByType image/gif "access plus 1 month"
+    ExpiresByType image/png "access plus 1 month"
+    ExpiresByType image/svg+xml "access plus 1 month"
+    ExpiresByType image/webp "access plus 1 month"
+    ExpiresByType image/ico "access plus 1 month"
+    
+    # CSS, JavaScript
+    ExpiresByType text/css "access plus 1 month"
+    ExpiresByType text/javascript "access plus 1 month"
+    ExpiresByType application/javascript "access plus 1 month"
+    
+    # Fonts
+    ExpiresByType font/ttf "access plus 1 month"
+    ExpiresByType font/otf "access plus 1 month"
+    ExpiresByType font/woff "access plus 1 month"
+    ExpiresByType font/woff2 "access plus 1 month"
+    ExpiresByType application/x-font-woff "access plus 1 month"
+    
+    # Autres
+    ExpiresByType application/pdf "access plus 1 month"
+    ExpiresByType application/x-shockwave-flash "access plus 1 month"
+    
+    # Par défaut
+    ExpiresDefault "access plus 2 days"
+</IfModule>
+
+# Protection contre le hotlinking
+<IfModule mod_rewrite.c>
+    RewriteCond %{HTTP_REFERER} !^$
+    RewriteCond %{HTTP_REFERER} !^https?://(www\.)?votre-domaine\.com [NC]
+    RewriteRule \.(jpg|jpeg|png|gif|pdf)$ - [NC,F,L]
+</IfModule>
+
+# Redirection HTTP vers HTTPS (décommenter en production)
+# RewriteCond %{HTTPS} off
+# RewriteRule ^(.*)$ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+# Redirection www vers non-www (ou inversement)
+# RewriteCond %{HTTP_HOST} ^www\.(.*)$ [NC]
+# RewriteRule ^(.*)$ https://%1/$1 [R=301,L]
+
+# Masquer les informations du serveur
+ServerSignature Off
+
+# Désactiver l'affichage du répertoire
+Options -Indexes
+
+# Réécriture des URLs pour le front controller
+# Exclure les fichiers et répertoires existants
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+
+# Rediriger toutes les autres requêtes vers index.php
+RewriteRule ^(.*)$ index.php [QSA,L]
+
+# Gestion des erreurs personnalisées
+ErrorDocument 400 /errors/400.html
+ErrorDocument 401 /errors/401.html
+ErrorDocument 403 /errors/403.html
+ErrorDocument 404 /errors/404.html
+ErrorDocument 500 /errors/500.html
+
+# Configuration supplémentaire pour performance
+<IfModule mod_headers.c>
+    # Activer la mise en cache pour les navigateurs
+    <FilesMatch "\.(ico|pdf|flv|jpg|jpeg|png|gif|js|css|swf)$">
+        Header set Cache-Control "max-age=2592000, public"
+    </FilesMatch>
+    
+    <FilesMatch "\.(xml|txt)$">
+        Header set Cache-Control "max-age=172800, public, must-revalidate"
+    </FilesMatch>
+    
+    <FilesMatch "\.(html|htm|php)$">
+        Header set Cache-Control "max-age=3600, private, must-revalidate"
+    </FilesMatch>
+</IfModule>
+
+# Désactiver ETags pour éviter les comparaisons de cache
+<IfModule mod_headers.c>
+    Header unset ETag
+</IfModule>
+FileETag None

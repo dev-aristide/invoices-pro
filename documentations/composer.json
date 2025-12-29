@@ -1,0 +1,131 @@
+{
+    "name": "invoicepro/mvp",
+    "description": "Application web moderne de création et gestion de factures pour particuliers et professionnels",
+    "type": "project",
+    "license": "MIT",
+    "authors": [
+        {
+            "name": "InvoicePro Team",
+            "email": "contact@invoicepro.com"
+        }
+    ],
+    "require": {
+        "php": ">=7.4.0",
+        "ext-pdo": "*",
+        "ext-mbstring": "*",
+        "ext-json": "*",
+        "ext-gd": "*",
+        "ext-curl": "*",
+        "ext-zip": "*",
+        "ext-fileinfo": "*",
+        
+        "mpdf/mpdf": "^8.0",
+        "phpoffice/phpspreadsheet": "^1.21",
+        "phpmailer/phpmailer": "^6.6",
+        "vlucas/phpdotenv": "^5.4",
+        "monolog/monolog": "^2.3",
+        "ramsey/uuid": "^4.2",
+        "firebase/php-jwt": "^6.3",
+        "endroid/qr-code": "^4.4",
+        "intervention/image": "^2.7",
+        "guzzlehttp/guzzle": "^7.5",
+        "symfony/polyfill-mbstring": "^1.23",
+        "symfony/var-dumper": "^5.4",
+        "nesbot/carbon": "^2.62"
+    },
+    "require-dev": {
+        "phpunit/phpunit": "^9.5",
+        "fakerphp/faker": "^1.20",
+        "mockery/mockery": "^1.5",
+        "filp/whoops": "^2.14",
+        "symfony/error-handler": "^5.4"
+    },
+    "autoload": {
+        "psr-4": {
+            "App\\": "app/"
+        },
+        "files": [
+            "app/Helpers/functions.php"
+        ]
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Tests\\": "tests/"
+        }
+    },
+    "scripts": {
+        "post-install-cmd": [
+            "php -r \"copy('.env.example', '.env');\"",
+            "@php install.php"
+        ],
+        "post-update-cmd": [
+            "@php install.php --update"
+        ],
+        "post-create-project-cmd": [
+            "@php install.php --setup"
+        ],
+        "post-autoload-dump": [
+            "php -r \"if (file_exists('app/Helpers/functions.php')) { require_once 'app/Helpers/functions.php'; }\""
+        ],
+        "test": "vendor/bin/phpunit",
+        "test-coverage": "vendor/bin/phpunit --coverage-html coverage",
+        "check-style": "phpcs --standard=PSR12 app/",
+        "fix-style": "phpcbf --standard=PSR12 app/",
+        "optimize": [
+            "@php -r \"if (file_exists('vendor/autoload.php')) { require_once 'vendor/autoload.php'; }\"",
+            "@php -r \"if (function_exists('opcache_reset')) { opcache_reset(); }\""
+        ]
+    },
+    "scripts-descriptions": {
+        "post-install-cmd": "Copier le fichier .env et exécuter l'installation",
+        "post-update-cmd": "Exécuter les mises à jour",
+        "test": "Exécuter les tests",
+        "check-style": "Vérifier le style de code",
+        "fix-style": "Corriger le style de code",
+        "optimize": "Optimiser l'autoloader"
+    },
+    "config": {
+        "optimize-autoloader": true,
+        "preferred-install": "dist",
+        "sort-packages": true,
+        "platform-check": true,
+        "allow-plugins": {
+            "composer/package-versions-deprecated": true
+        }
+    },
+    "minimum-stability": "stable",
+    "prefer-stable": true,
+    "repositories": [
+        {
+            "type": "composer",
+            "url": "https://packagist.org"
+        },
+        {
+            "packagist": false
+        }
+    ],
+    "extra": {
+        "laravel": {
+            "dont-discover": []
+        },
+        "installer-paths": {
+            "vendor/{$name}/": ["type:library"]
+        }
+    },
+    "support": {
+        "email": "support@invoicepro.com",
+        "issues": "https://github.com/invoicepro/mvp/issues",
+        "source": "https://github.com/invoicepro/mvp",
+        "docs": "https://docs.invoicepro.com"
+    },
+    "keywords": [
+        "invoice",
+        "billing",
+        "facturation",
+        "php",
+        "fcf",
+        "cfa",
+        "business",
+        "accounting"
+    ]
+}

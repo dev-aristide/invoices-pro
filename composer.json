@@ -1,0 +1,17 @@
+{
+    "name": "invoicepro/mvp",
+    "description": "Application Web moderne de creation  et gestion de factures pour particuliers et professionnels",
+    "license": "MIT",
+    "autoload": {
+        "psr-4": {
+            "Invoicepro\\Mvp\\": "src/"
+        }
+    },
+    "authors": [
+        {
+            "name": "invoicePro Team"
+        }
+    ],
+    "minimum-stability": "stable",
+    "require": {}
+}

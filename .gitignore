@@ -1,0 +1,162 @@
+# ============================================
+# IGNORE FILES FOR INVOICEPRO MVP
+# ============================================
+
+# Environment Variables
+.env
+.env.local
+.env.development
+.env.production
+
+# Dependencies
+/vendor/
+/node_modules/
+/npm-debug.log*
+/yarn-debug.log*
+/yarn-error.log*
+
+# Composer
+composer.phar
+/composer.lock
+
+# Runtime Data & Cache
+/storage/logs/*.log
+/storage/framework/cache/*
+/storage/framework/sessions/*
+/storage/framework/views/*
+/storage/sessions/*
+/storage/cache/*
+
+# Uploads (don't commit user uploaded files)
+/public/uploads/*
+!/public/uploads/.gitkeep
+
+# Backups & Database Dumps
+*.sql
+*.backup
+*.bak
+dump.rdb
+
+# IDE & Editor Files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+
+# OS Generated Files
+ehthumbs.db
+Icon?
+Thumbs.db
+
+# Testing
+/phpunit.xml
+/test-reports/
+
+# Temporary Files
+*.tmp
+*.temp
+temp/
+
+# Logs
+*.log
+error_log
+
+# Development Tools
+.phpunit.result.cache
+.php-cs-fixer.cache
+
+# Packages
+*.7z
+*.dmg
+*.gz
+*.iso
+*.jar
+*.rar
+*.tar
+*.zip
+
+# Documentation
+/docs/_build/
+
+# ============================================
+# PROJECT SPECIFIC EXCLUSIONS
+# ============================================
+
+# Generated PDFs (temporary)
+/public/temp-pdfs/*
+
+# User backups
+/backups/*
+
+# SSL Certificates
+/ssl/*.key
+/ssl/*.pem
+/ssl/*.crt
+
+# Docker
+docker-compose.override.yml
+
+# ============================================
+# PHPSTORM/INTELLIJ
+# ============================================
+.idea_modules.xml
+.atom/
+.buildpath
+.scannerwork
+.settings/
+.venv
+bin/
+obj/
+
+# ============================================
+# MAC OS
+# ============================================
+.DS_Store
+.AppleDouble
+.LSOverride
+Icon
+.Spotlight-V100
+.Trashes
+._*
+
+# ============================================
+# WINDOWS
+# ============================================
+Desktop.ini
+$RECYCLE.BIN/
+
+# ============================================
+# LINUX
+# ============================================
+*~
+.fuse_hidden*
+.directory
+.Trash-*
+
+# ============================================
+# KEEP THESE FILES
+# ============================================
+!.gitkeep
+!README.md
+!LICENSE
+!CHANGELOG.md
+!CONTRIBUTING.md
+
+# ============================================
+# CUSTOM PROJECT FILES
+# ============================================
+/config.local.php
+/robots.txt
+/sitemap.xml
+/htaccess.txt
+
+# ============================================
+# IGNORE BUT KEEP EMPTY DIRECTORIES
+# ============================================
+/public/uploads/.gitkeep
+/storage/logs/.gitkeep
+/storage/cache/.gitkeep
+/storage/sessions/.gitkeep

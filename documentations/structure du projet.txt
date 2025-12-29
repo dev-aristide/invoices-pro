@@ -1,0 +1,325 @@
+invoicepro/
+│
+├── 📂 app/
+│   ├── 📂 Core/
+│   │   ├── Application.php
+│   │   ├── Database.php
+│   │   ├── Router.php
+│   │   ├── Session.php
+│   │   ├── Security.php
+│   │   ├── Validator.php
+│   │   └── Mailer.php
+│   │
+│   ├── 📂 Controllers/
+│   │   ├── AuthController.php
+│   │   ├── DashboardController.php
+│   │   ├── InvoiceController.php
+│   │   ├── ClientController.php
+│   │   ├── ProductController.php
+│   │   ├── PaymentController.php
+│   │   ├── ReportController.php
+│   │   ├── TemplateController.php
+│   │   ├── SettingController.php
+│   │   └── ApiController.php
+│   │
+│   ├── 📂 Models/
+│   │   ├── User.php
+│   │   ├── Company.php
+│   │   ├── Client.php
+│   │   ├── Invoice.php
+│   │   ├── InvoiceItem.php
+│   │   ├── Product.php
+│   │   ├── Payment.php
+│   │   ├── Template.php
+│   │   ├── Tax.php
+│   │   └── ActivityLog.php
+│   │
+│   ├── 📂 Views/
+│   │   ├── 📂 layouts/
+│   │   │   ├── header.php
+│   │   │   ├── footer.php
+│   │   │   ├── sidebar.php
+│   │   │   └── admin.php
+│   │   │
+│   │   ├── 📂 auth/
+│   │   │   ├── login.php
+│   │   │   ├── register.php
+│   │   │   ├── forgot-password.php
+│   │   │   └── reset-password.php
+│   │   │
+│   │   ├── 📂 dashboard/
+│   │   │   ├── index.php
+│   │   │   ├── overview.php
+│   │   │   └── notifications.php
+│   │   │
+│   │   ├── 📂 invoices/
+│   │   │   ├── create.php
+│   │   │   ├── edit.php
+│   │   │   ├── list.php
+│   │   │   ├── view.php
+│   │   │   ├── preview.php
+│   │   │   └── recurring.php
+│   │   │
+│   │   ├── 📂 clients/
+│   │   │   ├── index.php
+│   │   │   ├── create.php
+│   │   │   ├── edit.php
+│   │   │   └── view.php
+│   │   │
+│   │   ├── 📂 products/
+│   │   │   ├── index.php
+│   │   │   ├── create.php
+│   │   │   └── categories.php
+│   │   │
+│   │   ├── 📂 payments/
+│   │   │   ├── index.php
+│   │   │   ├── record.php
+│   │   │   └── methods.php
+│   │   │
+│   │   ├── 📂 reports/
+│   │   │   ├── financial.php
+│   │   │   ├── taxes.php
+│   │   │   ├── overdue.php
+│   │   │   └── export.php
+│   │   │
+│   │   ├── 📂 templates/
+│   │   │   ├── index.php
+│   │   │   ├── editor.php
+│   │   │   └── preview.php
+│   │   │
+│   │   ├── 📂 settings/
+│   │   │   ├── profile.php
+│   │   │   ├── company.php
+│   │   │   ├── invoice.php
+│   │   │   ├── taxes.php
+│   │   │   ├── payment-methods.php
+│   │   │   ├── email.php
+│   │   │   └── security.php
+│   │   │
+│   │   ├── 📂 shared/
+│   │   │   ├── invoice-form.php
+│   │   │   ├── client-form.php
+│   │   │   ├── product-form.php
+│   │   │   └── modal-confirm.php
+│   │   │
+│   │   └── 📂 errors/
+│   │       ├── 404.php
+│   │       ├── 500.php
+│   │       └── maintenance.php
+│   │
+│   ├── 📂 Helpers/
+│   │   ├── InvoiceHelper.php
+│   │   ├── CurrencyHelper.php
+│   │   ├── DateHelper.php
+│   │   ├── FileHelper.php
+│   │   ├── PDFHelper.php
+│   │   ├── QRCodeHelper.php
+│   │   ├── ValidationHelper.php
+│   │   ├── NotificationHelper.php
+│   │   └── SecurityHelper.php
+│   │
+│   ├── 📂 Middleware/
+│   │   ├── AuthMiddleware.php
+│   │   ├── AdminMiddleware.php
+│   │   ├── CSRFMiddleware.php
+│   │   ├── CorsMiddleware.php
+│   │   └── LoggingMiddleware.php
+│   │
+│   ├── 📂 Services/
+│   │   ├── 📂 Payment/
+│   │   │   ├── PaymentGateway.php
+│   │   │   ├── StripeService.php
+│   │   │   ├── PayPalService.php
+│   │   │   ├── MobileMoneyService.php
+│   │   │   └── OrangeMoneyService.php
+│   │   │
+│   │   ├── 📂 Notification/
+│   │   │   ├── EmailService.php
+│   │   │   ├── SMSService.php
+│   │   │   ├── WhatsAppService.php
+│   │   │   └── TelegramService.php
+│   │   │
+│   │   ├── 📂 Storage/
+│   │   │   ├── S3Service.php
+│   │   │   ├── LocalStorage.php
+│   │   │   └── BackupService.php
+│   │   │
+│   │   ├── 📂 Document/
+│   │   │   ├── PDFGenerator.php
+│   │   │   ├── ExcelExporter.php
+│   │   │   └── OCRService.php
+│   │   │
+│   │   └── 📂 Integration/
+│   │       ├── AccountingService.php
+│   │       ├── CRMSync.php
+│   │       └── APIService.php
+│   │
+│   └── 📂 Config/
+│       ├── database.php
+│       ├── app.php
+│       ├── mail.php
+│       ├── payment.php
+│       ├── storage.php
+│       └── constants.php
+│
+├── 📂 public/
+│   ├── index.php
+│   ├── .htaccess
+│   ├── robots.txt
+│   ├── sitemap.xml
+│   │
+│   ├── 📂 assets/
+│   │   ├── 📂 css/
+│   │   │   ├── bootstrap.min.css
+│   │   │   ├── font-awesome.min.css
+│   │   │   ├── style.css
+│   │   │   ├── invoice-templates.css
+│   │   │   ├── dashboard.css
+│   │   │   └── responsive.css
+│   │   │
+│   │   ├── 📂 js/
+│   │   │   ├── jquery.min.js
+│   │   │   ├── bootstrap.min.js
+│   │   │   ├── app.js
+│   │   │   ├── invoice-editor.js
+│   │   │   ├── dashboard-charts.js
+│   │   │   ├── form-validations.js
+│   │   │   └── pdf-viewer.js
+│   │   │
+│   │   ├── 📂 images/
+│   │   │   ├── logo.png
+│   │   │   ├── favicon.ico
+│   │   │   ├── default-avatar.png
+│   │   │   └── 📂 templates/
+│   │   │
+│   │   └── 📂 fonts/
+│   │       ├── poppins/
+│   │       ├── fontawesome/
+│   │       └── custom-icons/
+│   │
+│   └── 📂 uploads/
+│       ├── 📂 invoices/
+│       ├── 📂 logos/
+│       ├── 📂 clients/
+│       ├── 📂 backups/
+│       └── .htaccess (protection)
+│
+├── 📂 storage/
+│   ├── 📂 logs/
+│   │   ├── app.log
+│   │   ├── error.log
+│   │   └── access.log
+│   │
+│   ├── 📂 cache/
+│   │   ├── templates/
+│   │   └── data/
+│   │
+│   ├── 📂 sessions/
+│   │
+│   └── 📂 temp/
+│       ├── pdf/
+│       └── exports/
+│
+├── 📂 vendor/
+│   ├── (dépendances Composer)
+│   ├── mpdf/mpdf/
+│   ├── phpoffice/phpspreadsheet/
+│   ├── twilio/sdk/
+│   ├── sendgrid/sendgrid/
+│   └── ...
+│
+├── 📂 tests/
+│   ├── 📂 Unit/
+│   │   ├── Models/
+│   │   └── Helpers/
+│   │
+│   ├── 📂 Integration/
+│   │   ├── Controllers/
+│   │   └── Services/
+│   │
+│   └── 📂 Feature/
+│       ├── AuthTest.php
+│       ├── InvoiceTest.php
+│       └── PaymentTest.php
+│
+├── 📂 database/
+│   ├── 📂 migrations/
+│   │   ├── 001_create_users_table.php
+│   │   ├── 002_create_companies_table.php
+│   │   ├── 003_create_clients_table.php
+│   │   ├── 004_create_invoices_table.php
+│   │   ├── 005_create_invoice_items_table.php
+│   │   ├── 006_create_products_table.php
+│   │   ├── 007_create_payments_table.php
+│   │   ├── 008_create_templates_table.php
+│   │   └── ... (autres migrations)
+│   │
+│   ├── 📂 seeds/
+│   │   ├── UsersSeeder.php
+│   │   ├── CompaniesSeeder.php
+│   │   ├── TemplatesSeeder.php
+│   │   └── TaxRatesSeeder.php
+│   │
+│   └── 📂 sql/
+│       ├── install.sql
+│       ├── sample_data.sql
+│       └── backup_procedure.sql
+│
+├── 📂 api/
+│   ├── index.php
+│   ├── .htaccess
+│   ├── 📂 v1/
+│   │   ├── auth/
+│   │   ├── invoices/
+│   │   ├── clients/
+│   │   └── payments/
+│   │
+│   └── 📂 webhooks/
+│       ├── stripe.php
+│       ├── paypal.php
+│       └── mobile-money.php
+│
+├── 📂 scripts/
+│   ├── install.sh
+│   ├── backup.sh
+│   ├── cron/
+│   │   ├── send-reminders.php
+│   │   ├── generate-reports.php
+│   │   └── cleanup-temp.php
+│   │
+│   └── maintenance/
+│       ├── update-tax-rates.php
+│       └── migrate-data.php
+│
+├── 📂 docs/
+│   ├── api/
+│   │   ├── swagger.yaml
+│   │   └── postman-collection.json
+│   │
+│   ├── user-manual/
+│   │   ├── fr/
+│   │   └── en/
+│   │
+│   └── technical/
+│       ├── architecture.md
+│       ├── database-schema.md
+│       └── deployment.md
+│
+├── 📂 lib/
+│   ├── fpdf/
+│   ├── phpmailer/
+│   ├── qrcode/
+│   └── excel/
+│
+├── .env.example
+├── .env
+├── .gitignore
+├── composer.json
+├── composer.lock
+├── package.json
+├── webpack.config.js
+├── Dockerfile
+├── docker-compose.yml
+├── README.md
+├── CHANGELOG.md
+└── LICENSE
